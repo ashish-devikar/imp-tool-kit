@@ -61,6 +61,7 @@ const WORKSPACE_MAP: Record<string, React.LazyExoticComponent<WorkspaceComponent
   'file-inspect': lazy(() => import('@/components/tools/docs/FileInspectWorkspace').then((m) => ({ default: m.FileInspectWorkspace }))),
   'universal-converter': lazy(() => import('@/components/tools/docs/UniversalConverterWorkspace').then((m) => ({ default: m.UniversalConverterWorkspace }))),
   'url-to-html': lazy(() => import('@/components/tools/docs/UrlToHtmlWorkspace').then((m) => ({ default: m.UrlToHtmlWorkspace }))),
+  'html-formatter': lazy(() => import('@/components/tools/docs/HtmlFormatterWorkspace').then((m) => ({ default: m.HtmlFormatterWorkspace }))),
   // GST, Calculators, Mouse, AI, Translators, Language, Text
   'gst-calculator': lazy(() => import('@/components/tools/gst/GstCalculatorWorkspace').then((m) => ({ default: m.GstCalculatorWorkspace }))),
   'gst-billing': lazy(() => import('@/components/tools/gst/GstBillingWorkspace').then((m) => ({ default: m.GstBillingWorkspace }))),
@@ -70,6 +71,8 @@ const WORKSPACE_MAP: Record<string, React.LazyExoticComponent<WorkspaceComponent
   'translator': lazy(() => import('@/components/tools/language/TranslatorWorkspace').then((m) => ({ default: m.TranslatorWorkspace }))),
   'speech': lazy(() => import('@/components/tools/language/SpeechWorkspace').then((m) => ({ default: m.SpeechWorkspace }))),
   'text-pro': lazy(() => import('@/components/tools/language/TextProWorkspace').then((m) => ({ default: m.TextProWorkspace }))),
+  'duplicate-remover': lazy(() => import('@/components/tools/text/DuplicateRemoverWorkspace').then((m) => ({ default: m.DuplicateRemoverWorkspace }))),
+  'email-validator': lazy(() => import('@/components/tools/dev/EmailValidatorWorkspace').then((m) => ({ default: m.EmailValidatorWorkspace }))),
   // Dev & Utilities
   'qr-gen': lazy(() => import('@/components/tools/dev/QrGenWorkspace').then((m) => ({ default: m.QrGenWorkspace }))),
   'qr-scan': lazy(() => import('@/components/tools/dev/QrScanWorkspace').then((m) => ({ default: m.QrScanWorkspace }))),

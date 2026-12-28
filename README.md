@@ -1,13 +1,13 @@
 # ImpToolKit — All-in-One Local Browser Tools Platform
 
-A fast, responsive, privacy-first online tools platform featuring **171 working browser-based tools** across **13 categories** — including Image, Video, GIF, PDF, Documents & Code (with **URL to HTML Converter**), **GST & Billing (India)**, **All-in-One Calculators**, **Mouse & Cursor Tools**, **AI Chat Assistant** (Local Helper + optional `/api/chat`), **18-Language Translator** (verified offline phrasebook + optional `/api/translate`), **Language Tools (TTS/STT)**, **Text Utilities**, and Developer Utilities — with full **18-language UI localization and RTL support** (`ar`, `ur`).
+A fast, responsive, privacy-first online tools platform featuring **173 working browser-based tools** across **13 categories** — including Image, Video, GIF, PDF, Documents & Code (with **URL to HTML Converter** and upgraded **HTML Formatter / Beautifier**), **GST & Billing (India)**, **All-in-One Calculators**, **Mouse & Cursor Tools**, **AI Chat Assistant** (Local Helper + optional `/api/chat`), **18-Language Translator** (verified offline phrasebook + optional `/api/translate`), **Language Tools (TTS/STT)**, **Text Utilities** (incl. **Duplicate Remover** for lines, words, emails, URLs & CSV rows), and Developer Utilities (incl. **Email Validator**) — with full **18-language UI localization and RTL support** (`ar`, `ur`).
 
 **Zero paid APIs required. Zero hardcoded keys. Core tools run 100% locally in the browser** using HTML5 Canvas, Web Workers, WebAssembly (locally hosted FFmpeg.wasm), Web Crypto, Web Speech, IndexedDB, PDF.js, `@cantoo/pdf-lib`, `gifenc`, `gifuct-js`, `UPNG.js`, SheetJS, `docx`, `mammoth`, `Terser`, `marked`, `DOMPurify`, `Turndown`, `qrcode`, `jsQR`, `JsBarcode`, and `@zxing/browser`.
 
 ## Features
 
-- **171 Functional Tools** organized into 13 categories:
-  - **Image Tools (30)** · **Video Tools (22)** · **GIF Tools (11)** · **PDF Tools (22)** · **Documents & Files (23)** *(incl. **URL to HTML Converter**)* · **Developer & Utilities (27)**
+- **173 Functional Tools** organized into 13 categories:
+  - **Image Tools (30)** · **Video Tools (22)** · **GIF Tools (11)** · **PDF Tools (22)** · **Documents & Files (23)** *(incl. **URL to HTML Converter** & upgraded **HTML Formatter / Beautifier** with 2/4/tab indent, syntax highlight, structural validation & sandboxed preview)* · **Developer & Utilities (28)** *(incl. **Email Validator** — bulk syntax/format checks, duplicate detection, status filter, CSV/TXT export)*
   - **GST & Billing (2):**
     - **GST Calculator (India)** (`/tools/gst-calculator`) — Inclusive/exclusive & reverse GST, CGST/SGST/IGST split, `0/0.25/3/5/12/18/28%` + custom rates, discount before/after GST, TXT & CSV reports.
     - **GST Billing & Management** (`/tools/gst-billing-software`) — Local IndexedDB mini-ERP with customers, products/services (HSN/SAC + GST%), GST invoices with numbering & GSTIN validation, `@cantoo/pdf-lib` PDF generation, print, sales & purchase records, payment tracking, monthly/yearly reports, CSV/XLSX export, JSON backup & delete. *(Local billing utility only — not connected to the GST portal or return filing.)*
@@ -17,7 +17,7 @@ A fast, responsive, privacy-first online tools platform featuring **171 working 
   - **AI Assistant (1):** ChatGPT-style interface (`/tools/ai-chat-assistant`) with multi-conversation history, Markdown/code rendering (`marked` + `DOMPurify`), copy, regenerate, export `.md`, clearly labeled **Local Helper Mode** (offline math & dev guides), and optional server-side `/api/chat` proxy (`api/chat.ts` reads `OPENAI_API_KEY` from server env vars only).
   - **Translators (1):** 18-language Translator (`/tools/text-translator`) with side-by-side layout, swap, `.txt/.md/.csv` upload, history, verified **18-language Offline Phrasebook**, and optional server-side `/api/translate` proxy (`api/translate.ts` reads `LIBRETRANSLATE_URL` from server env vars only).
   - **Language Tools (2):** Browser-native **Text to Speech** (`speechSynthesis`) & **Speech to Text** (`SpeechRecognition` with graceful fallback).
-  - **Text Utilities (5):** Local Extractive Text Summarizer, Local Heuristic Grammar & Spell Checker, Text Line Formatter, Remove Duplicate Lines, Remove Extra Spaces.
+  - **Text Utilities (6):** **Duplicate Remover** (Lines, Words, Emails, URLs & RFC-4180 CSV rows with order preservation, case/whitespace controls & TXT/CSV export), Local Extractive Text Summarizer, Local Heuristic Grammar & Spell Checker, Text Line Formatter, Remove Duplicate Lines, Remove Extra Spaces.
 - **Global 18-Language UI & RTL Support:** Header language selector persisting in `localStorage` across `en`, `hi`, `mr`, `gu`, `bn`, `ta`, `te`, `kn`, `ml`, `pa`, `ur` (RTL), `es`, `fr`, `de`, `ar` (RTL), `pt`, `ja`, and `zh`.
 
 ### Existing Core Media Highlights
