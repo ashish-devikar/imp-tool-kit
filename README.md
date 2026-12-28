@@ -1,0 +1,59 @@
+# ImpToolKit — All-in-One Local Browser Tools Platform
+
+A fast, responsive, privacy-first online tools platform featuring **128 working browser-based tools** across Image, Video, GIF, PDF, Documents & Code, and Developer Utilities.
+
+**Zero API keys. Zero external processing servers. Zero cloud uploads.** Everything runs directly inside the user's browser using HTML5 Canvas, Web Workers, WebAssembly (locally hosted FFmpeg.wasm), Web Crypto, PDF.js, `@cantoo/pdf-lib`, `gifenc`, `gifuct-js`, `UPNG.js`, SheetJS, `docx`, `mammoth`, `Terser`, `marked`, `Turndown`, `qrcode`, `jsQR`, `JsBarcode`, and `@zxing/browser`.
+
+## Features
+
+- **128 Functional Tools** organized into 6 categories:
+  - **Image Tools (30):** Compressor, Bulk Compressor, JPG/PNG/WebP/AVIF Compressors, SVG Optimizer, Resizer, Bulk Resizer, Cropper, Rotator, Flipper, Format Converter, Image to JPG/PNG/WebP/AVIF, Quality Enhancer (Web Worker DSP), Upscaler 2×/4× (Lanczos-3 Worker), Background Remover (local Magic Wand / Chroma-Key), Metadata Viewer & Lossless Remover, Color Picker + K-Means Palette, Image↔Base64, Watermark Tool, Blur/Privacy Redaction, Brightness/Contrast Adjuster, 15+ Filters & Effects, Collage Maker.
+  - **Video Tools (16):** Video Compressor, Bulk Compressor, Format Converter, MP4↔WebM, Resizer, Trimmer, Cropper, Video→GIF (two-pass palette), Video→MP3, Instant Thumbnail Extractor, Metadata Viewer, Rotator, Lossless Muter, Speed Controller (chained `atempo`), Frame Extractor (ZIP).
+  - **GIF Tools (11):** Compressor, Resizer, Cropper, GIF→MP4, MP4→GIF, GIF→WebP, Frame Extractor (ZIP), Speed/Reverse/Boomerang, Optimizer, Splitter (ZIP), GIF Maker.
+  - **PDF Tools (22):** Compressor, Merge, Split, Extract Pages, Delete Pages, Rearrange Pages, Rotate, PDF→JPG/PNG, JPG/PNG→PDF, PDF→Word (DOCX), Word→PDF, PDF→Excel (XLSX), Metadata Viewer & Editor, Watermark, Page Numbers, Protect PDF (real encryption via `@cantoo/pdf-lib`), Unlock PDF (with authorization + known password), Page Organizer, Best-Effort Repair.
+  - **Document & File Conversion Tools (22):** DOCX↔PDF, DOCX→TXT, TXT→PDF, CSV↔XLSX, JSON/XML/HTML/CSS/JS Formatters, Validators & Minifiers (`Terser`), Markdown↔HTML, File Extension Checker, MIME Type Checker, File Metadata Viewer (hex dump + SHA-256), Universal File Converter.
+  - **Developer & Utility Tools (27):** QR Generator & Scanner (image + webcam), Barcode Generator & Reader, UUID v4/v7 Generator, CSPRNG Password Generator, Text Case Converter, Word & Character Counters, Lorem Ipsum Generator, URL/Base64/HTML Entity Codecs, Color Converter / HEX↔RGB / WCAG Contrast, CSS Gradient / Box Shadow / Border Radius Generators, Image to Data URI, Timestamp Converter, Unit Converter, Aspect Ratio Calculator, File Hash & SHA-256 Generators, Regex Tester, Diff Checker.
+- **Universal Batch Studio (`/batch`)** with per-file progress, retry failed items, total storage saved, and one-click ZIP export.
+- **Installable Offline PWA** powered by `vite-plugin-pwa` (Workbox).
+- **SEO Pre-rendered Static Pages** generated post-build for every tool route (`dist/tools/<slug>/index.html`, `sitemap.xml`, `robots.txt`).
+- **Dark & Light Themes** with persistent preferences, pinned favorites, and recently used tools.
+- **Self-Hosted Fonts** (`@fontsource/inter`, `@fontsource/jetbrains-mono`) and locally copied WASM/worker vendor files — zero external CDN dependency.
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run dev` automatically runs `scripts/copy-vendor-assets.mjs` to copy `ffmpeg-core.js`, `ffmpeg-core.wasm`, and `pdf.worker.min.mjs` from `node_modules` into `public/vendor/` (ignored by git).
+
+## Testing
+
+```bash
+npm test
+```
+
+## Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+## Deployment (Vercel)
+
+Configured via `vercel.json` with zero backend routes or API dependencies:
+1. Push this repository to GitHub (`main` branch).
+2. Import `ashish-devikar/imp-tool-kit` in Vercel.
+3. Framework preset: **Vite** · Build command: `npm run build` · Output directory: `dist`.
+
+## Honest Browser Limitations
+
+Because all processing occurs locally without remote cloud AI services:
+- **Background Removal:** Deterministic flood-fill / perceptual chroma-key (excellent on solid/studio/logo backgrounds, not cloud hair-segmentation).
+- **Upscaler & Quality Enhancer:** Lanczos-3 interpolation + bilateral/unsharp DSP in Web Workers (no generative hallucination).
+- **PDF→Word / PDF→Excel:** Extracts selectable text & coordinate-clustered tables (no OCR for scanned image PDFs).
+- **PDF Repair:** Best-effort structural rebuild with PDF.js page-rescue fallback.
+- **FFmpeg.wasm:** Single-threaded WASM runs inside browser memory (recommended for clips under ~150 MB).
+- **AVIF Export:** Depends on native browser Canvas encoder support (automatically falls back to WebP with an explicit warning if unsupported).

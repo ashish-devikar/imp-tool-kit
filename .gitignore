@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Locally copied vendor binaries (re-generated automatically on dev/build)
+public/vendor/
+
+# Logs & caches
+*.log
+npm-debug.log*
+.cache/
+.vite/
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/

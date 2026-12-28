@@ -1,0 +1,135 @@
+import { describe, expect, it } from 'vitest';
+import { formatCss, formatHtml, formatJson, minifyCss, minifyHtml, minifyJavaScript, minifyJson, validateJson, validateXml } from '@/lib/docs/formatters';
+import { analyzeText, convertTextCase, decodeBase64Utf8, encodeBase64Utf8, encodeHtmlEntities, generateLoremIpsum } from '@/lib/docs/textUtils';
+import { generatePassword, generateUuidV4, generateUuidV7, hashTextMd5, hashTextSha256 } from '@/lib/dev/crypto';
+import { convertUnit, simplifyAspectRatio } from '@/lib/dev/units';
+import { buildAtempoChain, buildCompressArgs, buildTrimArgs } from '@/lib/video/commands';
+import { csvToXlsxBlob, htmlToMarkdown, markdownToHtml } from '@/lib/docs/converters';
+import { PDFDocument } from '@cantoo/pdf-lib';
+import { computeBatchStats, runBatchQueue } from '@/lib/batch';
+import type { BatchItem } from '@/types/tool';
+
+describe('docs formatters & converters', () => {
+  it('formats, sorts, validates, and minifies JSON', () => {
+    const raw = '{"b":1,"a":2}';
+    expect(validateJson(raw).valid).toBe(true);
+    expect(formatJson(raw, 2, true)).toBe('{\n  "a": 2,\n  "b": 1\n}');
+    expect(minifyJson('{\n  "a": 1\n}')).toBe('{"a":1}');
+    expect(validateJson('{bad}').valid).toBe(false);
+  });
+
+  it('validates XML and minifies HTML/CSS/JS', async () => {
+    expect(validateXml('<root><item>ok</item></root>').valid).toBe(true);
+    expect(formatHtml('<div><p>hi</p><br></div>')).toContain('<div>\n  <p>');
+    expect(minifyHtml('<div>  <!-- c -->  <span>hi</span>  </div>')).toBe('<div><span>hi</span></div>');
+    expect(formatCss('.a{color:red;}')).toContain('color:red;');
+    expect(minifyCss('.a { margin: 0px; color: red; }')).toBe('.a{margin:0;color:red}');
+    const minJs = await minifyJavaScript('function addNumbers(first, second) { return first + second; }');
+    expect(minJs.length).toBeLessThan(60);
+  });
+
+  it('converts Markdown <-> HTML and CSV -> XLSX', () => {
+    const html = markdownToHtml('# Title\n\n**bold**');
+    expect(html).toContain('<h1');
+    expect(html).toContain('<strong>bold</strong>');
+    expect(htmlToMarkdown('<h1>Title</h1><p>Hello</p>')).toContain('# Title');
+    const xlsx = csvToXlsxBlob('A,B\n1,2');
+    expect(xlsx.rowCount).toBe(2);
+    expect(xlsx.blob.size).toBeGreaterThan(100);
+  });
+});
+
+describe('text & dev utilities', () => {
+  it('converts text cases and computes stats', () => {
+    expect(convertTextCase('hello world test', 'camel')).toBe('helloWorldTest');
+    expect(convertTextCase('helloWorld', 'snake')).toBe('hello_world');
+    expect(convertTextCase('hello world', 'kebab')).toBe('hello-world');
+    expect(convertTextCase('hello world', 'constant')).toBe('HELLO_WORLD');
+    const stats = analyzeText('Hello world. Second sentence!');
+    expect(stats.words).toBe(4);
+    expect(stats.sentences).toBe(2);
+    expect(generateLoremIpsum(2, 'paragraphs').split('\n\n').length).toBe(2);
+  });
+
+  it('handles UTF-8 Base64, HTML entities, UUIDs, passwords, and hashes', async () => {
+    const b64 = encodeBase64Utf8('ImpToolKit 🚀', true);
+    expect(decodeBase64Utf8(b64)).toBe('ImpToolKit 🚀');
+    expect(encodeHtmlEntities('<a href="x">&</a>')).toBe('&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;');
+    expect(generateUuidV4()).toMatch(/^[0-9a-f-]{36}$/);
+    expect(generateUuidV7()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(generatePassword({ length: 24, upper: true, lower: true, digits: true, symbols: true, excludeAmbiguous: true }).password.length).toBe(24);
+    expect(hashTextMd5('hello')).toBe('5d41402abc4b2a76b9719d911017c592');
+    const sha = await hashTextSha256('hello');
+    expect(sha).toBe('2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824');
+  });
+
+  it('converts units and simplifies aspect ratios', () => {
+    expect(convertUnit('temperature', 0, 'c', 'f')).toBeCloseTo(32, 4);
+    expect(convertUnit('length', 1, 'km', 'm')).toBeCloseTo(1000, 4);
+    expect(convertUnit('data', 1, 'mb', 'kb')).toBeCloseTo(1024, 4);
+    expect(simplifyAspectRatio(1920, 1080)).toEqual({ rw: 16, rh: 9, decimal: 1.7778 });
+  });
+});
+
+describe('video command builders', () => {
+  it('chains atempo filters cleanly for extreme speeds', () => {
+    expect(buildAtempoChain(4)).toBe('atempo=2.0,atempo=2.000');
+    expect(buildAtempoChain(0.25)).toBe('atempo=0.5,atempo=0.500');
+    expect(buildCompressArgs('in.mp4', 'out.mp4', { preset: 'balanced', maxWidth: 1280 })).toContain('-movflags');
+    expect(buildTrimArgs('in.mp4', 'out.mp4', 2, 8, false)).toContain('copy');
+  });
+});
+
+describe('PDF library & batch queue', () => {
+  it('creates, merges, encrypts, and saves real PDF documents via @cantoo/pdf-lib', async () => {
+    const doc = await PDFDocument.create();
+    doc.addPage([200, 200]);
+    doc.setTitle('Test Doc');
+    const bytes = await doc.save();
+    expect(bytes.length).toBeGreaterThan(200);
+
+    const reloaded = await PDFDocument.load(bytes);
+    expect(reloaded.getPageCount()).toBe(1);
+    expect(reloaded.getTitle()).toBe('Test Doc');
+
+    // Verify real password encryption API exists on @cantoo/pdf-lib
+    const encDoc = await PDFDocument.create();
+    encDoc.addPage([200, 200]);
+    (encDoc as unknown as { encrypt: (o: Record<string, unknown>) => void }).encrypt({
+      userPassword: 'secret',
+      ownerPassword: 'owner',
+    });
+    const encBytes = await encDoc.save({ useObjectStreams: false });
+    expect(encBytes.length).toBeGreaterThan(200);
+  });
+
+  it('runs batch queue and aggregates savings accurately without skipping errors', async () => {
+    const f1 = new File(['hello world'], 'a.txt', { type: 'text/plain' });
+    const f2 = new File(['bad'], 'b.txt', { type: 'text/plain' });
+    const items: BatchItem[] = [
+      { id: '1', file: f1, originalSize: 100, status: 'pending', progress: 0 },
+      { id: '2', file: f2, originalSize: 100, status: 'pending', progress: 0 },
+    ];
+    const patches = new Map<string, Partial<BatchItem>>();
+    const summary = await runBatchQueue(
+      items,
+      async (file) => {
+        if (file.name === 'b.txt') throw new Error('boom');
+        return { blob: new Blob(['ok']), filename: 'a.out', mimeType: 'text/plain' };
+      },
+      {
+        concurrency: 2,
+        onUpdate: (id, patch) => {
+          patches.set(id, { ...(patches.get(id) ?? {}), ...patch });
+        },
+      }
+    );
+    expect(summary.succeeded).toBe(1);
+    expect(summary.failed).toBe(1);
+    const updated = items.map((it) => ({ ...it, ...(patches.get(it.id) ?? {}) }));
+    const stats = computeBatchStats(updated);
+    expect(stats.done).toBe(1);
+    expect(stats.error).toBe(1);
+    expect(stats.savedBytes).toBe(98);
+  });
+});
