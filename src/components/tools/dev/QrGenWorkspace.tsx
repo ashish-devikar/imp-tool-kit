@@ -46,9 +46,9 @@ export function QrGenWorkspace() {
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
       <div className="panel-card p-5 lg:col-span-3 space-y-4 text-xs">
         <div className="flex flex-wrap gap-1.5">
-          {(['text', 'wifi', 'email', 'sms'] as const).map((k) => (
-            <button key={k} onClick={() => setKind(k)} className={`rounded-lg px-3 py-1.5 font-medium capitalize border cursor-pointer ${kind === k ? 'bg-indigo-600 text-white border-indigo-600' : ''}`} style={kind === k ? undefined : { borderColor: 'var(--border)' }}>
-              {k === 'text' ? 'URL / Text' : k}
+          {([['text', 'URL / Text'], ['wifi', 'WiFi'], ['email', 'Email'], ['sms', 'SMS']] as const).map(([k, label]) => (
+            <button key={k} onClick={() => setKind(k)} className={`rounded-lg px-3 py-1.5 font-medium border cursor-pointer ${kind === k ? 'bg-indigo-600 text-white border-indigo-600' : ''}`} style={kind === k ? undefined : { borderColor: 'var(--border)' }}>
+              {label}
             </button>
           ))}
         </div>
