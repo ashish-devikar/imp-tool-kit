@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { ALL_TOOLS, getToolBySlug, searchTools, suggestToolsForFile } from '@/data/tools';
 
 describe('Tool Registry Integrity', () => {
-  it('contains 134 tools across all 6 categories', () => {
-    expect(ALL_TOOLS.length).toBe(134);
+  it('contains 171 tools across all 13 categories', () => {
+    expect(ALL_TOOLS.length).toBe(171);
     const cats = new Set(ALL_TOOLS.map((t) => t.category));
-    expect(cats.size).toBe(6);
+    expect(cats.size).toBe(13);
   });
 
   it('has unique slugs and valid related tool references', () => {

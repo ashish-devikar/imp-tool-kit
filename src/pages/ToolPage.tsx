@@ -6,6 +6,8 @@ import { DynamicIcon } from '@/components/ui/DynamicIcon';
 import { SeoSections } from '@/components/ui/SeoSections';
 import { useRecentTools } from '@/hooks/useRecentTools';
 import { useSeo } from '@/hooks/useSeo';
+import { useI18n } from '@/hooks/useI18n';
+import type { TranslationKey } from '@/lib/i18n/translations';
 
 type WorkspaceComponent = React.ComponentType<{ preset?: Record<string, string | number | boolean> }>;
 
@@ -58,6 +60,16 @@ const WORKSPACE_MAP: Record<string, React.LazyExoticComponent<WorkspaceComponent
   'md-html': lazy(() => import('@/components/tools/docs/MdHtmlWorkspace').then((m) => ({ default: m.MdHtmlWorkspace }))),
   'file-inspect': lazy(() => import('@/components/tools/docs/FileInspectWorkspace').then((m) => ({ default: m.FileInspectWorkspace }))),
   'universal-converter': lazy(() => import('@/components/tools/docs/UniversalConverterWorkspace').then((m) => ({ default: m.UniversalConverterWorkspace }))),
+  'url-to-html': lazy(() => import('@/components/tools/docs/UrlToHtmlWorkspace').then((m) => ({ default: m.UrlToHtmlWorkspace }))),
+  // GST, Calculators, Mouse, AI, Translators, Language, Text
+  'gst-calculator': lazy(() => import('@/components/tools/gst/GstCalculatorWorkspace').then((m) => ({ default: m.GstCalculatorWorkspace }))),
+  'gst-billing': lazy(() => import('@/components/tools/gst/GstBillingWorkspace').then((m) => ({ default: m.GstBillingWorkspace }))),
+  'calculator-hub': lazy(() => import('@/components/tools/calculators/CalculatorHubWorkspace').then((m) => ({ default: m.CalculatorHubWorkspace }))),
+  'mouse-tools': lazy(() => import('@/components/tools/mouse/MouseToolsWorkspace').then((m) => ({ default: m.MouseToolsWorkspace }))),
+  'ai-chat': lazy(() => import('@/components/tools/ai/AiChatWorkspace').then((m) => ({ default: m.AiChatWorkspace }))),
+  'translator': lazy(() => import('@/components/tools/language/TranslatorWorkspace').then((m) => ({ default: m.TranslatorWorkspace }))),
+  'speech': lazy(() => import('@/components/tools/language/SpeechWorkspace').then((m) => ({ default: m.SpeechWorkspace }))),
+  'text-pro': lazy(() => import('@/components/tools/language/TextProWorkspace').then((m) => ({ default: m.TextProWorkspace }))),
   // Dev & Utilities
   'qr-gen': lazy(() => import('@/components/tools/dev/QrGenWorkspace').then((m) => ({ default: m.QrGenWorkspace }))),
   'qr-scan': lazy(() => import('@/components/tools/dev/QrScanWorkspace').then((m) => ({ default: m.QrScanWorkspace }))),
@@ -82,6 +94,7 @@ const WORKSPACE_MAP: Record<string, React.LazyExoticComponent<WorkspaceComponent
 };
 
 export function ToolPage() {
+  const { t } = useI18n();
   const { slug } = useParams();
   const tool = getToolBySlug(slug || '');
   const cat = tool ? getCategoryById(tool.category) : undefined;
@@ -120,11 +133,11 @@ export function ToolPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
           <Link to="/" className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 hover:border-indigo-500/40" style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}>
-            <ArrowLeft className="h-3.5 w-3.5" /> All Tools
+            <ArrowLeft className="h-3.5 w-3.5" /> {t('allTools')}
           </Link>
           {cat && (
             <Link to={`/category/${cat.id}`} className="hover:text-indigo-400">
-              {cat.shortName}
+              {t(`cat_${cat.id}` as TranslationKey)}
             </Link>
           )}
         </div>
@@ -133,16 +146,16 @@ export function ToolPage() {
           <button
             onClick={() => toggleFavorite(tool.slug)}
             className="btn-secondary !py-1.5 !px-2.5 text-xs"
-            title={isFavorite(tool.slug) ? 'Unpin favorite' : 'Pin to favorites'}
+            title={isFavorite(tool.slug) ? t('pinned') : t('pin')}
           >
             <Star className={`h-3.5 w-3.5 ${isFavorite(tool.slug) ? 'fill-amber-400 text-amber-400' : ''}`} />
-            <span className="hidden sm:inline">{isFavorite(tool.slug) ? 'Pinned' : 'Pin'}</span>
+            <span className="hidden sm:inline">{isFavorite(tool.slug) ? t('pinned') : t('pin')}</span>
           </button>
           <button
             onClick={() => window.dispatchEvent(new CustomEvent('imptoolkit:open-search'))}
             className="btn-secondary !py-1.5 !px-2.5 text-xs"
           >
-            <Search className="h-3.5 w-3.5" /> Switch Tool
+            <Search className="h-3.5 w-3.5" /> {t('switchTool')}
           </button>
         </div>
       </div>
@@ -163,11 +176,11 @@ export function ToolPage() {
                 className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
                 style={{ backgroundColor: cat.badgeBg, color: cat.accentFrom }}
               >
-                {cat.shortName}
+                {t(`cat_${cat.id}` as TranslationKey)}
               </span>
             )}
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-500 px-2 py-0.5 text-[10px] font-semibold uppercase">
-              <ShieldCheck className="h-3 w-3" /> Local Only
+              <ShieldCheck className="h-3 w-3" /> {t('localOnly')}
             </span>
           </div>
           <p className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
@@ -181,7 +194,7 @@ export function ToolPage() {
         fallback={
           <div className="panel-card p-12 flex items-center justify-center gap-2.5 text-sm" style={{ color: 'var(--text-muted)' }}>
             <Loader2 className="h-5 w-5 animate-spin text-indigo-400" />
-            Loading local tool engine…
+            {t('loadingEngine')}
           </div>
         }
       >

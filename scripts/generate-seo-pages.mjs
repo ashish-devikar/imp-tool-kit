@@ -78,7 +78,7 @@ for (const tool of tools) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
-const categories = ['image', 'video', 'gif', 'pdf', 'docs', 'dev'];
+const categories = ['image', 'video', 'gif', 'pdf', 'docs', 'dev', 'calculators', 'gst', 'mouse', 'ai', 'translators', 'language', 'text'];
 const urls = [
   { loc: `${siteUrl}/`, priority: '1.0' },
   { loc: `${siteUrl}/batch`, priority: '0.8' },

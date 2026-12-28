@@ -26,6 +26,8 @@ import { DynamicIcon } from '@/components/ui/DynamicIcon';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { useRecentTools } from '@/hooks/useRecentTools';
 import { useSeo } from '@/hooks/useSeo';
+import { useI18n } from '@/hooks/useI18n';
+import type { TranslationKey } from '@/lib/i18n/translations';
 
 const HOME_FAQS = [
   {
@@ -48,12 +50,13 @@ const HOME_FAQS = [
 
 export function HomePage() {
   useSeo({
-    title: 'ImpToolKit — Free Local Image, Video, GIF, PDF & Dev Tools',
+    title: 'ImpToolKit — Free Local Tools, GST Billing, Calculators & Multilingual Studio',
     description:
-      '134+ privacy-first online tools including Online Video Downloader, Video to MP4 Converter, Kino Studio Cinematic Video Creator, Image, GIF, PDF & Dev tools.',
+      '171+ browser-native utilities including Image, Video, GIF, PDF, GST Calculator & Billing, All-in-One Calculators, Mouse Tools, AI Chat Helper, 18-Language Translator & Dev tools.',
     canonicalPath: '/',
   });
 
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ToolCategoryId | 'all'>('all');
@@ -87,28 +90,28 @@ export function HomePage() {
           <div className="lg:col-span-7 space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-500">
               <ShieldCheck className="h-3.5 w-3.5" />
-              {ALL_TOOLS.length} Tools · 100% Client-Side · Zero API Keys
+              {ALL_TOOLS.length} {t('toolsCount')} · {t('heroBadge')}
             </span>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
-              Master every file.{' '}
+              {t('heroTitleStart')}{' '}
               <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent">
-                Private by design.
+                {t('heroTitleHighlight')}
               </span>
             </h1>
 
             <p className="text-sm sm:text-base max-w-xl leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-              Compress images, edit videos &amp; GIFs, organize PDFs, convert office documents, and run developer utilities — directly inside your browser with WebAssembly, Canvas, and Web Workers.
+              {t('heroDesc')}
             </p>
 
             {/* Primary Search Bar */}
             <div className="relative max-w-xl">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-400" />
+              <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-indigo-400" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search any tool: compress png, merge pdf, mp4 to gif, qr code..."
-                className="input-field !pl-10 !py-3 !text-sm !rounded-2xl shadow-sm"
+                placeholder={t('homeSearchPlaceholder')}
+                className="input-field !ps-10 !py-3 !text-sm !rounded-2xl shadow-sm"
               />
             </div>
 
@@ -122,7 +125,7 @@ export function HomePage() {
                   style={{ backgroundColor: 'var(--surface-2)', borderColor: 'var(--border)' }}
                 >
                   <DynamicIcon name={c.icon} className="h-3.5 w-3.5" style={{ color: c.accentFrom }} />
-                  {c.shortName}
+                  {t(`cat_${c.id}` as TranslationKey)}
                 </Link>
               ))}
             </div>
@@ -133,12 +136,8 @@ export function HomePage() {
             <Dropzone
               compact
               onFiles={(files) => setDroppedFile(files[0] ?? null)}
-              title={droppedFile ? `Detected: ${droppedFile.name}` : 'Smart File Dropzone'}
-              subtitle={
-                droppedFile
-                  ? 'Pick a recommended local tool below'
-                  : 'Drop any image, video, GIF, PDF, DOCX, CSV, or code file'
-              }
+              title={droppedFile ? `${t('detectedFile')}: ${droppedFile.name}` : t('dropzoneTitle')}
+              subtitle={droppedFile ? t('pickRecommended') : t('dropzoneSubtitle')}
             />
             {droppedFile && suggestedForDropped.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
@@ -165,11 +164,11 @@ export function HomePage() {
             <div className="space-y-3">
               <h2 className="flex items-center gap-2 font-semibold text-base">
                 <Clock className="h-4 w-4 text-indigo-400" />
-                Recently Used
+                {t('recentlyUsed')}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {recentTools.slice(0, 4).map((t) => (
-                  <ToolCard key={t.slug} tool={t} compact isFavorite={isFavorite(t.slug)} onToggleFavorite={toggleFavorite} />
+                {recentTools.slice(0, 4).map((tItem) => (
+                  <ToolCard key={tItem.slug} tool={tItem} compact isFavorite={isFavorite(tItem.slug)} onToggleFavorite={toggleFavorite} />
                 ))}
               </div>
             </div>
@@ -178,11 +177,11 @@ export function HomePage() {
             <div className="space-y-3">
               <h2 className="flex items-center gap-2 font-semibold text-base">
                 <Star className="h-4 w-4 text-amber-400 fill-amber-400" />
-                Pinned Favorites
+                {t('pinnedFavorites')}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {favoriteTools.slice(0, 4).map((t) => (
-                  <ToolCard key={t.slug} tool={t} compact isFavorite={isFavorite(t.slug)} onToggleFavorite={toggleFavorite} />
+                {favoriteTools.slice(0, 4).map((tItem) => (
+                  <ToolCard key={tItem.slug} tool={tItem} compact isFavorite={isFavorite(tItem.slug)} onToggleFavorite={toggleFavorite} />
                 ))}
               </div>
             </div>
@@ -194,9 +193,9 @@ export function HomePage() {
       {!query && category === 'all' && (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold tracking-tight">Popular Tools</h2>
+            <h2 className="text-xl font-bold tracking-tight">{t('popularTools')}</h2>
             <Link to="/batch" className="text-xs font-medium text-indigo-400 hover:underline flex items-center gap-1">
-              Open Batch Studio <ArrowRight className="h-3.5 w-3.5" />
+              {t('openBatchStudio')} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">
@@ -215,10 +214,10 @@ export function HomePage() {
       {/* Categories Showcase */}
       {!query && category === 'all' && (
         <section className="space-y-4">
-          <h2 className="text-xl font-bold tracking-tight">Explore by Category</h2>
+          <h2 className="text-xl font-bold tracking-tight">{t('exploreByCategory')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {CATEGORIES.map((cat) => {
-              const count = ALL_TOOLS.filter((t) => t.category === cat.id).length;
+              const count = ALL_TOOLS.filter((tool) => tool.category === cat.id).length;
               return (
                 <Link
                   key={cat.id}
@@ -233,10 +232,10 @@ export function HomePage() {
                       <DynamicIcon name={cat.icon} className="h-5 w-5" />
                     </div>
                     <span className="text-xs font-mono font-semibold rounded-full px-2.5 py-0.5" style={{ backgroundColor: 'var(--surface-2)', color: 'var(--text-muted)' }}>
-                      {count} tools
+                      {count} {t('toolsCount')}
                     </span>
                   </div>
-                  <h3 className="font-bold text-base group-hover:text-indigo-400 transition-colors">{cat.name}</h3>
+                  <h3 className="font-bold text-base group-hover:text-indigo-400 transition-colors">{t(`cat_${cat.id}` as TranslationKey)}</h3>
                   <p className="text-xs mt-1.5 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                     {cat.description}
                   </p>
@@ -251,7 +250,7 @@ export function HomePage() {
       <section id="directory" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <h2 className="text-xl font-bold tracking-tight">
-            {query ? `Search Results (${filteredTools.length})` : `All Tools (${filteredTools.length})`}
+            {query ? `${t('searchResults')} (${filteredTools.length})` : `${t('allTools')} (${filteredTools.length})`}
           </h2>
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
             <button
@@ -261,7 +260,7 @@ export function HomePage() {
               }`}
               style={category === 'all' ? undefined : { backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
             >
-              All ({ALL_TOOLS.length})
+              {t('all')} ({ALL_TOOLS.length})
             </button>
             {CATEGORIES.map((c) => (
               <button
@@ -272,7 +271,7 @@ export function HomePage() {
                 }`}
                 style={category === c.id ? undefined : { backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
               >
-                {c.shortName}
+                {t(`cat_${c.id}` as TranslationKey)}
               </button>
             ))}
           </div>
@@ -290,7 +289,7 @@ export function HomePage() {
         </div>
         {filteredTools.length === 0 && (
           <div className="panel-card p-12 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
-            No tools matched &ldquo;{query}&rdquo;. Try searching &ldquo;pdf&rdquo;, &ldquo;compress&rdquo;, or &ldquo;qr&rdquo;.
+            {t('noToolsMatched')}
           </div>
         )}
       </section>
@@ -298,10 +297,10 @@ export function HomePage() {
       {/* Why ImpToolKit & Privacy Section */}
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { icon: 'ShieldCheck', color: '#10b981', title: '100% Zero-Upload Privacy', desc: 'Sensitive photos, contracts, and code stay strictly in RAM inside your browser tab.' },
-          { icon: 'Zap', color: '#f59e0b', title: 'Web Workers & WASM', desc: 'Heavy encoding and pixel filters run smoothly without freezing your browser interface.' },
-          { icon: 'Layers', color: '#6366f1', title: 'Batch + ZIP Export', desc: 'Drop dozens of files, track per-file savings, retry failures, and export one ZIP.' },
-          { icon: 'WifiOff', color: '#06b6d4', title: 'Installable Offline PWA', desc: 'Install on desktop or mobile and keep working even with zero internet connection.' },
+          { icon: 'ShieldCheck', color: '#10b981', title: t('why1Title'), desc: t('why1Desc') },
+          { icon: 'Zap', color: '#f59e0b', title: t('why2Title'), desc: t('why2Desc') },
+          { icon: 'Layers', color: '#6366f1', title: t('why3Title'), desc: t('why3Desc') },
+          { icon: 'WifiOff', color: '#06b6d4', title: t('why4Title'), desc: t('why4Desc') },
         ].map((item) => (
           <div key={item.title} className="panel-card p-5 space-y-2">
             <DynamicIcon name={item.icon} className="h-6 w-6" style={{ color: item.color }} />
@@ -315,7 +314,7 @@ export function HomePage() {
       <section className="panel-card p-6">
         <h2 className="flex items-center gap-2 font-bold text-lg mb-4">
           <HelpCircle className="h-5 w-5 text-indigo-400" />
-          Frequently Asked Questions
+          {t('faqTitle')}
         </h2>
         <div className="divide-y" style={{ borderColor: 'var(--border)' }}>
           {HOME_FAQS.map((f, i) => (

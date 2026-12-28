@@ -4,6 +4,8 @@ import { Search, X } from 'lucide-react';
 import { CATEGORIES, searchTools } from '@/data/tools';
 import type { ToolCategoryId } from '@/types/tool';
 import { DynamicIcon } from '../ui/DynamicIcon';
+import { useI18n } from '@/hooks/useI18n';
+import type { TranslationKey } from '@/lib/i18n/translations';
 
 interface CommandSearchProps {
   open: boolean;
@@ -11,6 +13,7 @@ interface CommandSearchProps {
 }
 
 export function CommandSearch({ open, onClose }: CommandSearchProps) {
+  const { t } = useI18n();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ToolCategoryId | 'all'>('all');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -55,7 +58,7 @@ export function CommandSearch({ open, onClose }: CommandSearchProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 134+ tools (e.g. video downloader, mp4 converter, kino studio, merge pdf)..."
+            placeholder={t('homeSearchPlaceholder')}
             className="flex-1 bg-transparent outline-none text-sm"
             style={{ color: 'var(--text)' }}
           />
@@ -75,7 +78,7 @@ export function CommandSearch({ open, onClose }: CommandSearchProps) {
               category === 'all' ? 'bg-indigo-600 text-white' : 'hover:bg-indigo-500/10'
             }`}
           >
-            All
+            {t('all')}
           </button>
           {CATEGORIES.map((c) => (
             <button
@@ -85,7 +88,7 @@ export function CommandSearch({ open, onClose }: CommandSearchProps) {
                 category === c.id ? 'bg-indigo-600 text-white' : 'hover:bg-indigo-500/10'
               }`}
             >
-              {c.shortName}
+              {t(`cat_${c.id}` as TranslationKey)}
             </button>
           ))}
         </div>
@@ -94,7 +97,7 @@ export function CommandSearch({ open, onClose }: CommandSearchProps) {
         <div className="max-h-[55vh] overflow-y-auto p-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
           {results.length === 0 && (
             <div className="col-span-full py-10 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
-              No tools match &ldquo;{query}&rdquo;.
+              {t('noMatches')} &ldquo;{query}&rdquo;.
             </div>
           )}
           {results.map((tool) => {

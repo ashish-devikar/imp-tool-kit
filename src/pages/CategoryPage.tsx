@@ -7,8 +7,11 @@ import { DynamicIcon } from '@/components/ui/DynamicIcon';
 import { ToolCard } from '@/components/ui/ToolCard';
 import { useRecentTools } from '@/hooks/useRecentTools';
 import { useSeo } from '@/hooks/useSeo';
+import { useI18n } from '@/hooks/useI18n';
+import type { TranslationKey } from '@/lib/i18n/translations';
 
 export function CategoryPage() {
+  const { t } = useI18n();
   const { categoryId } = useParams();
   const cat = getCategoryById(categoryId || '');
   const [query, setQuery] = useState('');
@@ -37,7 +40,7 @@ export function CategoryPage() {
   return (
     <div className="space-y-6">
       <Link to="/" className="inline-flex items-center gap-1.5 text-xs font-medium hover:text-indigo-400" style={{ color: 'var(--text-muted)' }}>
-        <ArrowLeft className="h-3.5 w-3.5" /> Back to All Tools
+        <ArrowLeft className="h-3.5 w-3.5" /> {t('backToAllTools')}
       </Link>
 
       <div className="panel-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -49,7 +52,7 @@ export function CategoryPage() {
             <DynamicIcon name={cat.icon} className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">{cat.name}</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{t(`cat_${cat.id}` as TranslationKey)}</h1>
             <p className="text-sm mt-1 max-w-2xl" style={{ color: 'var(--text-muted)' }}>
               {cat.description}
             </p>

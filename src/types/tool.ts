@@ -1,4 +1,17 @@
-export type ToolCategoryId = 'image' | 'video' | 'gif' | 'pdf' | 'docs' | 'dev';
+export type ToolCategoryId =
+  | 'image'
+  | 'video'
+  | 'gif'
+  | 'pdf'
+  | 'docs'
+  | 'dev'
+  | 'calculators'
+  | 'gst'
+  | 'mouse'
+  | 'ai'
+  | 'translators'
+  | 'language'
+  | 'text';
 
 export interface ToolFaq {
   q: string;

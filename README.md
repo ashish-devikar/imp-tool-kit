@@ -1,12 +1,27 @@
 # ImpToolKit — All-in-One Local Browser Tools Platform
 
-A fast, responsive, privacy-first online tools platform featuring **134 working browser-based tools** across Image, Video (including **Online Video Downloader**, **Video to MP4 Converter**, **Kino Studio – Cinematic Video Creator**, **Advanced Cinematic Video Creator**, **Reference Video Style Matcher**, and **Pro Multi-Track Video Editor**), GIF, PDF, Documents & Code, and Developer Utilities.
+A fast, responsive, privacy-first online tools platform featuring **171 working browser-based tools** across **13 categories** — including Image, Video, GIF, PDF, Documents & Code (with **URL to HTML Converter**), **GST & Billing (India)**, **All-in-One Calculators**, **Mouse & Cursor Tools**, **AI Chat Assistant** (Local Helper + optional `/api/chat`), **18-Language Translator** (verified offline phrasebook + optional `/api/translate`), **Language Tools (TTS/STT)**, **Text Utilities**, and Developer Utilities — with full **18-language UI localization and RTL support** (`ar`, `ur`).
 
-**Zero API keys. Zero external processing servers. Zero cloud uploads.** Everything runs directly inside the user's browser using HTML5 Canvas, Web Workers, WebAssembly (locally hosted FFmpeg.wasm), Web Crypto, PDF.js, `@cantoo/pdf-lib`, `gifenc`, `gifuct-js`, `UPNG.js`, SheetJS, `docx`, `mammoth`, `Terser`, `marked`, `Turndown`, `qrcode`, `jsQR`, `JsBarcode`, and `@zxing/browser`.
+**Zero paid APIs required. Zero hardcoded keys. Core tools run 100% locally in the browser** using HTML5 Canvas, Web Workers, WebAssembly (locally hosted FFmpeg.wasm), Web Crypto, Web Speech, IndexedDB, PDF.js, `@cantoo/pdf-lib`, `gifenc`, `gifuct-js`, `UPNG.js`, SheetJS, `docx`, `mammoth`, `Terser`, `marked`, `DOMPurify`, `Turndown`, `qrcode`, `jsQR`, `JsBarcode`, and `@zxing/browser`.
 
 ## Features
 
-- **134 Functional Tools** organized into 6 categories:
+- **171 Functional Tools** organized into 13 categories:
+  - **Image Tools (30)** · **Video Tools (22)** · **GIF Tools (11)** · **PDF Tools (22)** · **Documents & Files (23)** *(incl. **URL to HTML Converter**)* · **Developer & Utilities (27)**
+  - **GST & Billing (2):**
+    - **GST Calculator (India)** (`/tools/gst-calculator`) — Inclusive/exclusive & reverse GST, CGST/SGST/IGST split, `0/0.25/3/5/12/18/28%` + custom rates, discount before/after GST, TXT & CSV reports.
+    - **GST Billing & Management** (`/tools/gst-billing-software`) — Local IndexedDB mini-ERP with customers, products/services (HSN/SAC + GST%), GST invoices with numbering & GSTIN validation, `@cantoo/pdf-lib` PDF generation, print, sales & purchase records, payment tracking, monthly/yearly reports, CSV/XLSX export, JSON backup & delete. *(Local billing utility only — not connected to the GST portal or return filing.)*
+  - **Calculators (21):**
+    - **All-in-One Calculator Hub** + direct routes for Scientific (safe recursive-descent parser, no `eval()`), Percentage & Discount, Profit/Loss/Margin/Markup, Fraction/Ratio/Average, Simple & Compound Interest, Offline Currency Converter, Age & Birthday Countdown, Date Difference & Working Days, Date Add/Subtract, Time Duration & Leap Year, Loan/Home/Car EMI, SIP/FD/RD, India Income Tax Estimator, Salary & Take-Home, EPF/PF & Gratuity, Math Lab (Sqrt, Cbrt, Power, LCM, HCF, Prime), Area/Volume/Speed, BMI/BMR/Calories, Body Fat (US Navy), Height/Weight/Temperature Converter.
+  - **Mouse & Cursor Tools (4):** Click/Left/Right/Middle/Double-Click & Interval Tester, Movement & Speed Tracker (with canvas trail), Polling-Rate Hz Estimator (with browser coalescing disclosure), and Scroll/Wheel Delta Tester — strictly scoped to the test pad with zero tracking outside.
+  - **AI Assistant (1):** ChatGPT-style interface (`/tools/ai-chat-assistant`) with multi-conversation history, Markdown/code rendering (`marked` + `DOMPurify`), copy, regenerate, export `.md`, clearly labeled **Local Helper Mode** (offline math & dev guides), and optional server-side `/api/chat` proxy (`api/chat.ts` reads `OPENAI_API_KEY` from server env vars only).
+  - **Translators (1):** 18-language Translator (`/tools/text-translator`) with side-by-side layout, swap, `.txt/.md/.csv` upload, history, verified **18-language Offline Phrasebook**, and optional server-side `/api/translate` proxy (`api/translate.ts` reads `LIBRETRANSLATE_URL` from server env vars only).
+  - **Language Tools (2):** Browser-native **Text to Speech** (`speechSynthesis`) & **Speech to Text** (`SpeechRecognition` with graceful fallback).
+  - **Text Utilities (5):** Local Extractive Text Summarizer, Local Heuristic Grammar & Spell Checker, Text Line Formatter, Remove Duplicate Lines, Remove Extra Spaces.
+- **Global 18-Language UI & RTL Support:** Header language selector persisting in `localStorage` across `en`, `hi`, `mr`, `gu`, `bn`, `ta`, `te`, `kn`, `ml`, `pa`, `ur` (RTL), `es`, `fr`, `de`, `ar` (RTL), `pt`, `ja`, and `zh`.
+
+### Existing Core Media Highlights
+
   - **Image Tools (30):** Compressor, Bulk Compressor, JPG/PNG/WebP/AVIF Compressors, SVG Optimizer, Resizer, Bulk Resizer, Cropper, Rotator, Flipper, Format Converter, Image to JPG/PNG/WebP/AVIF, Quality Enhancer (Web Worker DSP), Upscaler 2×/4× (Lanczos-3 Worker), Background Remover (local Magic Wand / Chroma-Key), Metadata Viewer & Lossless Remover, Color Picker + K-Means Palette, Image↔Base64, Watermark Tool, Blur/Privacy Redaction, Brightness/Contrast Adjuster, 15+ Filters & Effects, Collage Maker.
   - **Video Tools (22):**
     - **Online Video Downloader** (`/tools/online-video-downloader`) — Detects YouTube, Instagram, Facebook, X/Twitter, TikTok, Vimeo, direct CORS video URLs (`.mp4`/`.webm`/`.mov`), and unencrypted HLS (`.m3u8`) manifests. Shows **only real available qualities** (never fakes resolutions or bypasses DRM/logins/cookies), streams downloads with live byte progress & cancel, and includes a lossless **Audio + Video Stream Merger** (`FFmpeg.wasm`).
@@ -64,3 +79,9 @@ Because all processing occurs locally without remote cloud AI services:
 - **PDF Repair:** Best-effort structural rebuild with PDF.js page-rescue fallback.
 - **FFmpeg.wasm:** Single-threaded WASM runs inside browser memory (recommended for clips under ~150 MB).
 - **AVIF Export:** Depends on native browser Canvas encoder support (automatically falls back to WebP with an explicit warning if unsupported).
+- **URL to HTML Converter:** Respects browser CORS security and logins; paste HTML source directly when a site blocks client fetches.
+- **GST Billing & Management:** Local IndexedDB utility only — not integrated with the GST portal, e-invoicing IRP, or automated GST return filing.
+- **Financial, Tax & Health Calculators:** Informational estimates only based on illustrative formulas/slabs; not financial, tax, or medical advice.
+- **AI Chat Assistant & Text Translator:** Local Helper Mode is rule-based (not an LLM) and Offline Phrasebook covers verified common phrases only. To enable full LLM chat or full-text translation, configure server-side environment variables (`OPENAI_API_KEY` for `api/chat.ts`, `LIBRETRANSLATE_URL` for `api/translate.ts`). Zero API keys are ever exposed in frontend code.
+- **Mouse Polling Rate Test:** Browser event coalescing often caps observed rates at monitor refresh (60–240 Hz), below raw USB hardware polling rates.
+- **Speech to Text / Text to Speech:** Depends on browser Web Speech API support and installed OS voices.

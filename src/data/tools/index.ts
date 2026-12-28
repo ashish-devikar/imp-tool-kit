@@ -5,6 +5,10 @@ import { GIF_TOOLS } from './gifTools';
 import { PDF_TOOLS } from './pdfTools';
 import { DOC_TOOLS } from './docTools';
 import { DEV_TOOLS } from './devTools';
+import { GST_TOOLS } from './gstTools';
+import { CALCULATOR_TOOLS } from './calculatorTools';
+import { MOUSE_TOOLS } from './mouseTools';
+import { AI_TRANSLATE_LANGUAGE_TOOLS } from './languageTools';
 
 export const CATEGORIES: CategoryInfo[] = [
   {
@@ -67,6 +71,76 @@ export const CATEGORIES: CategoryInfo[] = [
     accentTo: '#06b6d4',
     badgeBg: 'rgba(99, 102, 241, 0.14)',
   },
+  {
+    id: 'gst',
+    name: 'GST & Billing',
+    shortName: 'GST & Billing',
+    description: 'India GST calculator (CGST/SGST/IGST) and local GST billing utility with customers, HSN/SAC, PDF invoices & Excel reports.',
+    icon: 'ReceiptIndianRupee',
+    accentFrom: '#10b981',
+    accentTo: '#14b8a6',
+    badgeBg: 'rgba(16, 185, 129, 0.14)',
+  },
+  {
+    id: 'calculators',
+    name: 'Calculators',
+    shortName: 'Calculators',
+    description: 'Basic, scientific, percentage, EMI, SIP/FD/RD, income tax, salary, PF/gratuity, age, date, math, BMI & BMR calculators.',
+    icon: 'Calculator',
+    accentFrom: '#f59e0b',
+    accentTo: '#f97316',
+    badgeBg: 'rgba(245, 158, 11, 0.14)',
+  },
+  {
+    id: 'mouse',
+    name: 'Mouse & Cursor Tools',
+    shortName: 'Mouse Tools',
+    description: 'Click counter, button & double-click tester, movement/speed tracker, polling-rate estimator & scroll wheel tester.',
+    icon: 'MousePointerClick',
+    accentFrom: '#06b6d4',
+    accentTo: '#3b82f6',
+    badgeBg: 'rgba(6, 182, 212, 0.14)',
+  },
+  {
+    id: 'ai',
+    name: 'AI Assistant',
+    shortName: 'AI Assistant',
+    description: 'ChatGPT-style chat workspace with history, Markdown/code rendering, Local Helper mode & optional /api/chat integration.',
+    icon: 'Bot',
+    accentFrom: '#8b5cf6',
+    accentTo: '#ec4899',
+    badgeBg: 'rgba(139, 92, 246, 0.14)',
+  },
+  {
+    id: 'translators',
+    name: 'Translators',
+    shortName: 'Translators',
+    description: '18-language translation studio with verified offline phrasebook, document text loading & optional /api/translate endpoint.',
+    icon: 'Languages',
+    accentFrom: '#0ea5e9',
+    accentTo: '#6366f1',
+    badgeBg: 'rgba(14, 165, 233, 0.14)',
+  },
+  {
+    id: 'language',
+    name: 'Language Tools',
+    shortName: 'Language',
+    description: 'Browser-native Text-to-Speech (TTS) and Speech-to-Text (dictation) tools with multilingual BCP-47 support.',
+    icon: 'Volume2',
+    accentFrom: '#ec4899',
+    accentTo: '#f43f5e',
+    badgeBg: 'rgba(236, 72, 153, 0.14)',
+  },
+  {
+    id: 'text',
+    name: 'Text Utilities',
+    shortName: 'Text Utils',
+    description: 'Local extractive text summarizer, heuristic grammar/spell checker, line formatter, deduplicator & extra-space cleaner.',
+    icon: 'AlignLeft',
+    accentFrom: '#64748b',
+    accentTo: '#3b82f6',
+    badgeBg: 'rgba(100, 116, 139, 0.14)',
+  },
 ];
 
 export const ALL_TOOLS: ToolDefinition[] = [
@@ -76,6 +150,10 @@ export const ALL_TOOLS: ToolDefinition[] = [
   ...PDF_TOOLS,
   ...DOC_TOOLS,
   ...DEV_TOOLS,
+  ...GST_TOOLS,
+  ...CALCULATOR_TOOLS,
+  ...MOUSE_TOOLS,
+  ...AI_TRANSLATE_LANGUAGE_TOOLS,
 ];
 
 const TOOL_MAP = new Map<string, ToolDefinition>(ALL_TOOLS.map((t) => [t.slug, t]));
