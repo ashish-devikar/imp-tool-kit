@@ -5,6 +5,10 @@ import { generatePassword, generateUuidV4, generateUuidV7, hashTextMd5, hashText
 import { convertUnit, simplifyAspectRatio } from '@/lib/dev/units';
 import { buildAtempoChain, buildCompressArgs, buildTrimArgs } from '@/lib/video/commands';
 import { buildTimeline, CINEMATIC_TEMPLATES, getAspectDimensions, getCinematicTemplate } from '@/lib/video/cinematicEngine';
+import { STUDIO_TEMPLATES, getStudioTemplate } from '@/lib/video/studioTemplates';
+import { computeStudioTimeline, createHistoryState, getExportDimensions, pushHistory, redoHistory, undoHistory, DEFAULT_COLOR_GRADE } from '@/lib/video/studioTypes';
+import { buildWaveformPeaks, detectPeaksFromEnergy } from '@/lib/video/beatDetect';
+import { classifyUrlAccessibility } from '@/lib/video/referenceAnalyzer';
 import { csvToXlsxBlob, htmlToMarkdown, markdownToHtml } from '@/lib/docs/converters';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { computeBatchStats, runBatchQueue } from '@/lib/batch';
@@ -92,6 +96,53 @@ describe('video command builders & cinematic engine', () => {
 
     const synced = buildTimeline(4, 4, 1, 20);
     expect(synced.totalDurationSec).toBeCloseTo(20, 1);
+  });
+
+  it('supports 16 studio templates, multi-track timeline, undo/redo, beat detection & URL safety check', () => {
+    expect(STUDIO_TEMPLATES.length).toBe(16);
+    expect(getStudioTemplate('luxury-car').letterbox).toBe(true);
+    expect(getStudioTemplate('beat-sync-reel').beatSync).toBe(true);
+
+    expect(getExportDimensions('9:16', '1080p')).toEqual({ width: 1080, height: 1920 });
+    expect(getExportDimensions('16:9', '720p')).toEqual({ width: 1280, height: 720 });
+    expect(getExportDimensions('1:1', '1080p')).toEqual({ width: 1080, height: 1080 });
+    expect(getExportDimensions('4:5', '1080p')).toEqual({ width: 1080, height: 1350 });
+
+    const tl = computeStudioTimeline([
+      {
+        id: 'c1', kind: 'image', name: 'a.jpg', naturalWidth: 1080, naturalHeight: 1920, sourceDurationSec: 3, durationSec: 3,
+        trimStartSec: 0, speed: 1, reverse: false, volume: 1, muted: false, fitMode: 'blur-fit', rotation: 0, flipH: false, flipV: false,
+        crop: { x: 0, y: 0, w: 1, h: 1 }, motion: 'zoom-in', motionIntensity: 0.7, transitionIn: 'none', transitionSec: 0, colorGrade: DEFAULT_COLOR_GRADE,
+      },
+      {
+        id: 'c2', kind: 'image', name: 'b.jpg', naturalWidth: 1080, naturalHeight: 1920, sourceDurationSec: 3, durationSec: 3,
+        trimStartSec: 0, speed: 1, reverse: false, volume: 1, muted: false, fitMode: 'blur-fit', rotation: 0, flipH: false, flipV: false,
+        crop: { x: 0, y: 0, w: 1, h: 1 }, motion: 'parallax-3d', motionIntensity: 0.7, transitionIn: 'crossfade', transitionSec: 0.6, colorGrade: DEFAULT_COLOR_GRADE,
+      },
+    ]);
+    expect(tl.totalDurationSec).toBeCloseTo(5.4, 1);
+
+    // Undo / Redo stack
+    let h = createHistoryState(1);
+    h = pushHistory(h, 2);
+    h = pushHistory(h, 3);
+    h = undoHistory(h);
+    expect(h.present).toBe(2);
+    h = redoHistory(h);
+    expect(h.present).toBe(3);
+
+    // Beat detector on synthetic periodic pulse
+    const energy = Array.from({ length: 120 }, (_, i) => (i % 10 === 0 ? 0.95 : 0.12));
+    const beats = detectPeaksFromEnergy(energy, 0.05, 0.25);
+    expect(beats.beatTimes.length).toBeGreaterThanOrEqual(8);
+    expect(beats.bpm).toBeGreaterThanOrEqual(100);
+    expect(beats.bpm).toBeLessThanOrEqual(140);
+    expect(buildWaveformPeaks(new Float32Array([0, 0.5, -1, 0.25]), 2).length).toBe(2);
+
+    // Reference URL guard
+    expect(classifyUrlAccessibility('https://www.instagram.com/reel/abc123/').kind).toBe('social-restricted');
+    expect(classifyUrlAccessibility('https://youtube.com/watch?v=xyz').kind).toBe('social-restricted');
+    expect(classifyUrlAccessibility('https://example.com/clip.mp4').kind).toBe('direct-video');
   });
 });
 
