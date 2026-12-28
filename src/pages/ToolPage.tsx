@@ -26,6 +26,8 @@ const WORKSPACE_MAP: Record<string, React.LazyExoticComponent<WorkspaceComponent
   'image-filters': lazy(() => import('@/components/tools/image/ImageFiltersWorkspace').then((m) => ({ default: m.ImageFiltersWorkspace }))),
   'image-collage': lazy(() => import('@/components/tools/image/ImageCollageWorkspace').then((m) => ({ default: m.ImageCollageWorkspace }))),
   // Video
+  'video-downloader': lazy(() => import('@/components/tools/video/VideoDownloaderWorkspace').then((m) => ({ default: m.VideoDownloaderWorkspace }))),
+  'mp4-converter': lazy(() => import('@/components/tools/video/Mp4ConverterWorkspace').then((m) => ({ default: m.Mp4ConverterWorkspace }))),
   'kino-studio': lazy(() => import('@/components/tools/video/KinoStudioWorkspace').then((m) => ({ default: m.KinoStudioWorkspace }))),
   'studio-video-editor': lazy(() => import('@/components/tools/video/StudioVideoEditor').then((m) => ({ default: m.StudioVideoEditor }))),
   'cinematic-video': lazy(() => import('@/components/tools/video/CinematicVideoWorkspace').then((m) => ({ default: m.CinematicVideoWorkspace }))),

@@ -50,7 +50,7 @@ export function HomePage() {
   useSeo({
     title: 'ImpToolKit — Free Local Image, Video, GIF, PDF & Dev Tools',
     description:
-      '132+ privacy-first online tools including Kino Studio Cinematic Video Creator, Reference Video Style Matcher, Pro Multi-Track Video Editor, Image, GIF, PDF & Dev tools.',
+      '134+ privacy-first online tools including Online Video Downloader, Video to MP4 Converter, Kino Studio Cinematic Video Creator, Image, GIF, PDF & Dev tools.',
     canonicalPath: '/',
   });
 

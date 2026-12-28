@@ -10,6 +10,7 @@ import { computeStudioTimeline, createHistoryState, getExportDimensions, pushHis
 import { buildWaveformPeaks, detectPeaksFromEnergy } from '@/lib/video/beatDetect';
 import { classifyUrlAccessibility } from '@/lib/video/referenceAnalyzer';
 import { COLOR_LOOK_PRESETS, DEFAULT_INTRO_OUTRO, DIRECTOR_STYLES, formatHhMmSs, formatSmpteTimecode, generateCmx3600Edl, generateFcpXml, serializeProjectFile } from '@/lib/video/kinoExtras';
+import { buildAvMergeArgs, buildMp4ConvertArgs, detectVideoPlatform, formatQualityLabel, parseHlsPlaylist } from '@/lib/video/urlDownloader';
 import { csvToXlsxBlob, htmlToMarkdown, markdownToHtml } from '@/lib/docs/converters';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { computeBatchStats, runBatchQueue } from '@/lib/batch';
@@ -174,6 +175,41 @@ describe('video command builders & cinematic engine', () => {
     expect(xml).toContain('<width>1920</width>');
     const projJson = serializeProjectFile(mockProject, DEFAULT_INTRO_OUTRO);
     expect(JSON.parse(projJson).format).toBe('imptoolkit-kino-project');
+
+    // Video Downloader & MP4 Converter helpers
+    expect(detectVideoPlatform('https://www.youtube.com/watch?v=abc').platform).toBe('youtube');
+    expect(detectVideoPlatform('https://www.youtube.com/watch?v=abc').canDirectFetch).toBe(false);
+    expect(detectVideoPlatform('https://www.instagram.com/reel/xyz/').platform).toBe('instagram');
+    expect(detectVideoPlatform('https://facebook.com/watch/?v=1').platform).toBe('facebook');
+    expect(detectVideoPlatform('https://x.com/user/status/123').platform).toBe('twitter');
+    expect(detectVideoPlatform('https://example.com/clip.mp4').canDirectFetch).toBe(true);
+    expect(detectVideoPlatform('https://example.com/master.m3u8').platform).toBe('hls');
+    expect(detectVideoPlatform('not-a-url').valid).toBe(false);
+
+    expect(formatQualityLabel(2160, 3840)).toBe('2160p 4K (3840×2160)');
+    expect(formatQualityLabel(1080, 1920)).toBe('1080p Full HD (1920×1080)');
+    expect(formatQualityLabel(720, 1280)).toBe('720p HD (1280×720)');
+    expect(formatQualityLabel(144, 256)).toBe('144p (256×144)');
+
+    const masterHls = `#EXTM3U
+#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360
+low/index.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=4500000,RESOLUTION=1920x1080
+hd/index.m3u8`;
+    const parsedHls = parseHlsPlaylist(masterHls, 'https://example.com/video/master.m3u8');
+    expect(parsedHls.isMaster).toBe(true);
+    expect(parsedHls.isEncrypted).toBe(false);
+    expect(parsedHls.variants.length).toBe(2);
+    expect(parsedHls.variants[0].height).toBe(1080);
+
+    const encHls = `#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI="key.bin"\n#EXTINF:6,\nseg1.ts`;
+    expect(parseHlsPlaylist(encHls, 'https://example.com/s.m3u8').isEncrypted).toBe(true);
+
+    const mp4Args = buildMp4ConvertArgs('in.mov', 'out.mp4', { resolutionHeight: 720, crf: 24, videoBitrateKbps: 2500, audioBitrateKbps: 192, fps: 30, streamCopy: false });
+    expect(mp4Args).toContain('-b:v');
+    expect(mp4Args).toContain('2500k');
+    expect(mp4Args).toContain('libx264');
+    expect(buildAvMergeArgs('v.mp4', 'a.m4a', 'out.mp4')).toContain('-shortest');
   });
 });
 
