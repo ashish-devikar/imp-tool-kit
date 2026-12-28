@@ -4,6 +4,7 @@ import { analyzeText, convertTextCase, decodeBase64Utf8, encodeBase64Utf8, encod
 import { generatePassword, generateUuidV4, generateUuidV7, hashTextMd5, hashTextSha256 } from '@/lib/dev/crypto';
 import { convertUnit, simplifyAspectRatio } from '@/lib/dev/units';
 import { buildAtempoChain, buildCompressArgs, buildTrimArgs } from '@/lib/video/commands';
+import { buildTimeline, CINEMATIC_TEMPLATES, getAspectDimensions, getCinematicTemplate } from '@/lib/video/cinematicEngine';
 import { csvToXlsxBlob, htmlToMarkdown, markdownToHtml } from '@/lib/docs/converters';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { computeBatchStats, runBatchQueue } from '@/lib/batch';
@@ -71,12 +72,26 @@ describe('text & dev utilities', () => {
   });
 });
 
-describe('video command builders', () => {
+describe('video command builders & cinematic engine', () => {
   it('chains atempo filters cleanly for extreme speeds', () => {
     expect(buildAtempoChain(4)).toBe('atempo=2.0,atempo=2.000');
     expect(buildAtempoChain(0.25)).toBe('atempo=0.5,atempo=0.500');
     expect(buildCompressArgs('in.mp4', 'out.mp4', { preset: 'balanced', maxWidth: 1280 })).toContain('-movflags');
     expect(buildTrimArgs('in.mp4', 'out.mp4', 2, 8, false)).toContain('copy');
+  });
+
+  it('provides 8 cinematic templates, aspect presets, and accurate timelines', () => {
+    expect(CINEMATIC_TEMPLATES.length).toBe(8);
+    expect(getCinematicTemplate('cyber-neon').beatPulse).toBe(true);
+    expect(getAspectDimensions('9:16', true)).toMatchObject({ width: 1080, height: 1920 });
+    expect(getAspectDimensions('16:9', false)).toMatchObject({ width: 1280, height: 720 });
+
+    const tl = buildTimeline(4, 4, 1);
+    expect(tl.segments.length).toBe(4);
+    expect(tl.totalDurationSec).toBeCloseTo(13, 1); // 4*4 - 3*1 overlap
+
+    const synced = buildTimeline(4, 4, 1, 20);
+    expect(synced.totalDurationSec).toBeCloseTo(20, 1);
   });
 });
 

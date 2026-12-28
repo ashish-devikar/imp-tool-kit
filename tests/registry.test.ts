@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { ALL_TOOLS, getToolBySlug, searchTools, suggestToolsForFile } from '@/data/tools';
 
 describe('Tool Registry Integrity', () => {
-  it('contains 128 tools across all 6 categories', () => {
-    expect(ALL_TOOLS.length).toBe(128);
+  it('contains 129 tools across all 6 categories', () => {
+    expect(ALL_TOOLS.length).toBe(129);
     const cats = new Set(ALL_TOOLS.map((t) => t.category));
     expect(cats.size).toBe(6);
   });

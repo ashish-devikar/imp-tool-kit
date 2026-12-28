@@ -50,7 +50,7 @@ export function HomePage() {
   useSeo({
     title: 'ImpToolKit — Free Local Image, Video, GIF, PDF & Dev Tools',
     description:
-      '128+ privacy-first online tools for images, videos, GIFs, PDFs, documents, and developers. 100% browser-side processing with zero uploads.',
+      '129+ privacy-first online tools for images, videos, GIFs, PDFs, documents, and developers. 100% browser-side processing with zero uploads.',
     canonicalPath: '/',
   });
 

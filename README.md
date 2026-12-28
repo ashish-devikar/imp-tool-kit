@@ -1,14 +1,14 @@
 # ImpToolKit — All-in-One Local Browser Tools Platform
 
-A fast, responsive, privacy-first online tools platform featuring **128 working browser-based tools** across Image, Video, GIF, PDF, Documents & Code, and Developer Utilities.
+A fast, responsive, privacy-first online tools platform featuring **129 working browser-based tools** across Image, Video, GIF, PDF, Documents & Code, and Developer Utilities.
 
 **Zero API keys. Zero external processing servers. Zero cloud uploads.** Everything runs directly inside the user's browser using HTML5 Canvas, Web Workers, WebAssembly (locally hosted FFmpeg.wasm), Web Crypto, PDF.js, `@cantoo/pdf-lib`, `gifenc`, `gifuct-js`, `UPNG.js`, SheetJS, `docx`, `mammoth`, `Terser`, `marked`, `Turndown`, `qrcode`, `jsQR`, `JsBarcode`, and `@zxing/browser`.
 
 ## Features
 
-- **128 Functional Tools** organized into 6 categories:
+- **129 Functional Tools** organized into 6 categories:
   - **Image Tools (30):** Compressor, Bulk Compressor, JPG/PNG/WebP/AVIF Compressors, SVG Optimizer, Resizer, Bulk Resizer, Cropper, Rotator, Flipper, Format Converter, Image to JPG/PNG/WebP/AVIF, Quality Enhancer (Web Worker DSP), Upscaler 2×/4× (Lanczos-3 Worker), Background Remover (local Magic Wand / Chroma-Key), Metadata Viewer & Lossless Remover, Color Picker + K-Means Palette, Image↔Base64, Watermark Tool, Blur/Privacy Redaction, Brightness/Contrast Adjuster, 15+ Filters & Effects, Collage Maker.
-  - **Video Tools (16):** Video Compressor, Bulk Compressor, Format Converter, MP4↔WebM, Resizer, Trimmer, Cropper, Video→GIF (two-pass palette), Video→MP3, Instant Thumbnail Extractor, Metadata Viewer, Rotator, Lossless Muter, Speed Controller (chained `atempo`), Frame Extractor (ZIP).
+  - **Video Tools (17):** **Cinematic Video Creator** (8 modern templates, photo montage + song sync + beat pulse + animated titles + WebM/MP4 export), Video Compressor, Bulk Compressor, Format Converter, MP4↔WebM, Resizer, Trimmer, Cropper, Video→GIF (two-pass palette), Video→MP3, Instant Thumbnail Extractor, Metadata Viewer, Rotator, Lossless Muter, Speed Controller (chained `atempo`), Frame Extractor (ZIP).
   - **GIF Tools (11):** Compressor, Resizer, Cropper, GIF→MP4, MP4→GIF, GIF→WebP, Frame Extractor (ZIP), Speed/Reverse/Boomerang, Optimizer, Splitter (ZIP), GIF Maker.
   - **PDF Tools (22):** Compressor, Merge, Split, Extract Pages, Delete Pages, Rearrange Pages, Rotate, PDF→JPG/PNG, JPG/PNG→PDF, PDF→Word (DOCX), Word→PDF, PDF→Excel (XLSX), Metadata Viewer & Editor, Watermark, Page Numbers, Protect PDF (real encryption via `@cantoo/pdf-lib`), Unlock PDF (with authorization + known password), Page Organizer, Best-Effort Repair.
   - **Document & File Conversion Tools (22):** DOCX↔PDF, DOCX→TXT, TXT→PDF, CSV↔XLSX, JSON/XML/HTML/CSS/JS Formatters, Validators & Minifiers (`Terser`), Markdown↔HTML, File Extension Checker, MIME Type Checker, File Metadata Viewer (hex dump + SHA-256), Universal File Converter.

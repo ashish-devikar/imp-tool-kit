@@ -2,6 +2,33 @@ import type { ToolDefinition } from '@/types/tool';
 
 export const VIDEO_TOOLS: ToolDefinition[] = [
   {
+    slug: 'cinematic-video-creator',
+    name: 'Cinematic Video Creator',
+    category: 'video',
+    shortDescription: 'Upload photos and a song, pick from 8 modern video styles (Cinema, Reels Beat, Luxury, Neon, Polaroid, Minimal, Travel, Noir), preview live & export WebM or MP4.',
+    icon: 'Film',
+    popular: true,
+    badge: 'NEW',
+    keywords: ['cinematic', 'video creator', 'slideshow', 'photo to video', 'music video', 'reels', 'shorts', 'montage', 'song'],
+    acceptedFormats: 'Images (JPG, PNG, WebP) + Audio (MP3, WAV, M4A, OGG)',
+    outputFormats: 'WebM (instant) & MP4 (via local FFmpeg.wasm)',
+    engine: 'Canvas 2D + Web Audio API + MediaRecorder + FFmpeg.wasm',
+    howTo: [
+      'Upload 2 or more photos and reorder them into your desired sequence.',
+      'Optionally upload a song (MP3, WAV, M4A, OGG) and enable Sync to Song for automatic pacing.',
+      'Choose one of the 8 modern video style templates and customize aspect ratio (16:9, 9:16, 1:1, 4:5), transitions, motion, effects, and titles.',
+      'Hit Preview to watch with live music, then click Create Video to render locally and download WebM or MP4.',
+    ],
+    limitations: 'Rendering runs in real time inside your browser tab via Canvas + MediaRecorder; keep the tab active during export. Converting the rendered WebM to MP4 uses locally hosted FFmpeg.wasm (~31 MB cached on first use).',
+    faqs: [
+      { q: 'Are my photos or song uploaded anywhere?', a: 'Never. Image decoding, audio mixing, beat-reactive animation, and video encoding all run 100% inside your browser.' },
+      { q: 'Can I export vertical videos for Reels and Shorts?', a: 'Yes! Select the 9:16 Reels / Shorts aspect preset with optional Full HD 1080×1920 export.' },
+      { q: 'Does the video actually react to the music?', a: 'Yes! Energetic templates (Reels Beat, Neon Cyber, Travel Montage) use Web Audio AnalyserNode frequency data to pulse zoom and glow subtly with the beat.' },
+    ],
+    related: ['video-compressor', 'video-to-gif', 'video-trimmer', 'gif-maker'],
+    componentKey: 'cinematic-video',
+  },
+  {
     slug: 'video-compressor',
     name: 'Video Compressor',
     category: 'video',

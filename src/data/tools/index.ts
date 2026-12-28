@@ -136,7 +136,9 @@ export function suggestToolsForFile(file: { name: string; type: string }): ToolD
   } else if (ext === 'gif' || mime === 'image/gif') {
     slugs = ['gif-compressor', 'gif-resizer', 'gif-to-mp4', 'gif-frame-extractor', 'gif-speed-controller'];
   } else if (mime.startsWith('image/') || ['jpg', 'jpeg', 'png', 'webp', 'avif', 'bmp'].includes(ext)) {
-    slugs = ['image-compressor', 'image-resizer', 'image-format-converter', 'image-background-remover', 'image-cropper', 'image-metadata-remover'];
+    slugs = ['image-compressor', 'image-resizer', 'image-format-converter', 'cinematic-video-creator', 'image-background-remover', 'image-cropper'];
+  } else if (mime.startsWith('audio/') || ['mp3', 'wav', 'm4a', 'ogg', 'aac'].includes(ext)) {
+    slugs = ['cinematic-video-creator', 'file-metadata-viewer', 'file-hash-generator'];
   } else if (mime.startsWith('video/') || ['mp4', 'webm', 'mov', 'avi', 'mkv'].includes(ext)) {
     slugs = ['video-compressor', 'video-to-gif', 'video-trimmer', 'video-to-mp3', 'video-thumbnail-extractor', 'video-muter'];
   } else if (ext === 'pdf' || mime === 'application/pdf') {

@@ -50,7 +50,7 @@ export function Header({ theme, onToggleTheme, onOpenSearch, onOpenMobileMenu }:
       >
         <span className="flex items-center gap-2 truncate">
           <Search className="h-3.5 w-3.5 shrink-0 text-indigo-400" />
-          <span className="truncate">Search 128+ tools...</span>
+          <span className="truncate">Search 129+ tools...</span>
         </span>
         <kbd
           className="hidden sm:inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-mono"
