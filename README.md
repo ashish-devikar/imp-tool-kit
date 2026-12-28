@@ -1,14 +1,15 @@
 # ImpToolKit — All-in-One Local Browser Tools Platform
 
-A fast, responsive, privacy-first online tools platform featuring **131 working browser-based tools** across Image, Video (including the **Advanced Cinematic Video Creator**, **Reference Video Style Matcher**, and **Pro Multi-Track Video Editor**), GIF, PDF, Documents & Code, and Developer Utilities.
+A fast, responsive, privacy-first online tools platform featuring **132 working browser-based tools** across Image, Video (including **Kino Studio – Cinematic Video Creator**, **Advanced Cinematic Video Creator**, **Reference Video Style Matcher**, and **Pro Multi-Track Video Editor**), GIF, PDF, Documents & Code, and Developer Utilities.
 
 **Zero API keys. Zero external processing servers. Zero cloud uploads.** Everything runs directly inside the user's browser using HTML5 Canvas, Web Workers, WebAssembly (locally hosted FFmpeg.wasm), Web Crypto, PDF.js, `@cantoo/pdf-lib`, `gifenc`, `gifuct-js`, `UPNG.js`, SheetJS, `docx`, `mammoth`, `Terser`, `marked`, `Turndown`, `qrcode`, `jsQR`, `JsBarcode`, and `@zxing/browser`.
 
 ## Features
 
-- **131 Functional Tools** organized into 6 categories:
+- **132 Functional Tools** organized into 6 categories:
   - **Image Tools (30):** Compressor, Bulk Compressor, JPG/PNG/WebP/AVIF Compressors, SVG Optimizer, Resizer, Bulk Resizer, Cropper, Rotator, Flipper, Format Converter, Image to JPG/PNG/WebP/AVIF, Quality Enhancer (Web Worker DSP), Upscaler 2×/4× (Lanczos-3 Worker), Background Remover (local Magic Wand / Chroma-Key), Metadata Viewer & Lossless Remover, Color Picker + K-Means Palette, Image↔Base64, Watermark Tool, Blur/Privacy Redaction, Brightness/Contrast Adjuster, 15+ Filters & Effects, Collage Maker.
-  - **Video Tools (19):**
+  - **Video Tools (20):**
+    - **Kino Studio – Cinematic Video Creator** (`/tools/kino-studio`) — Full 4-pane browser NLE inspired by pro showreel workflows: Media Pool + Smart Cuts, 5 Director Styles, 6 LUT Color Looks, 16 Cinematic Templates, Intro/Outro Title Slates (3 animated styles + backdrop images), Brand Logo watermark corners, Select (`V`) & Razor Cutter (`C`) tools, Sequence Color Tune popover (`Exposure`/`Brightness`/`Contrast`), 3-tab Inspector (`Clip`, `Project`, `Intro/Out`), multi-track timeline (`V1`, `T1`, `FX`, `A1` waveform & beat markers), IndexedDB Vault + `.itkproj`, and **Export Master Modal** supporting **MP4 (H.264), WebM VP9, instant 16-bit PCM WAV audio, PNG/JPG posters, CMX 3600 EDL, and FCP XML** (`720p`/`1080p`/`1440p`/`4K*`, `30`/`60` FPS).
     - **Cinematic Video Creator** (`/tools/cinematic-video-creator`) — 16 distinct Instagram-trending templates, 3D parallax zoom, Ken Burns, film grain, light leaks, bokeh/confetti/neon particles, beat-synced transitions, editable animated titles, multi-track timeline, IndexedDB Save/Open, Undo/Redo, and 720p/1080p/4K WebM & MP4 export.
     - **Reference Video Style Matcher** (`/tools/reference-video-creator`) — Upload a reference video (or direct CORS `.mp4`/`.webm` link) to analyze aspect ratio, scene cuts, transitions, motion, color palette, warmth, vignette, text placement & BPM, then apply that editing style to your own photos in the editable timeline.
     - **Pro Multi-Track Video Editor** (`/tools/video-editor`) — Mix videos + photos + multi-track audio waveforms, split at playhead, reorder, trim, speed (0.25×–4×), reverse (FFmpeg), crop/rotate/flip, color grading, chroma-key background replace, stickers/frames/watermarks/PiP, frame PNG extraction, and best-effort `deshake` stabilization.

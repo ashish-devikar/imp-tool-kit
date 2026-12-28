@@ -9,6 +9,7 @@ import { STUDIO_TEMPLATES, getStudioTemplate } from '@/lib/video/studioTemplates
 import { computeStudioTimeline, createHistoryState, getExportDimensions, pushHistory, redoHistory, undoHistory, DEFAULT_COLOR_GRADE } from '@/lib/video/studioTypes';
 import { buildWaveformPeaks, detectPeaksFromEnergy } from '@/lib/video/beatDetect';
 import { classifyUrlAccessibility } from '@/lib/video/referenceAnalyzer';
+import { COLOR_LOOK_PRESETS, DEFAULT_INTRO_OUTRO, DIRECTOR_STYLES, formatHhMmSs, formatSmpteTimecode, generateCmx3600Edl, generateFcpXml, serializeProjectFile } from '@/lib/video/kinoExtras';
 import { csvToXlsxBlob, htmlToMarkdown, markdownToHtml } from '@/lib/docs/converters';
 import { PDFDocument } from '@cantoo/pdf-lib';
 import { computeBatchStats, runBatchQueue } from '@/lib/batch';
@@ -143,6 +144,36 @@ describe('video command builders & cinematic engine', () => {
     expect(classifyUrlAccessibility('https://www.instagram.com/reel/abc123/').kind).toBe('social-restricted');
     expect(classifyUrlAccessibility('https://youtube.com/watch?v=xyz').kind).toBe('social-restricted');
     expect(classifyUrlAccessibility('https://example.com/clip.mp4').kind).toBe('direct-video');
+
+    // Kino Studio extras (21:9, 1440p, LUTs, Director Styles, EDL, FCP XML, .itkproj)
+    expect(DIRECTOR_STYLES.length).toBe(5);
+    expect(COLOR_LOOK_PRESETS.length).toBe(6);
+    expect(getExportDimensions('21:9', '1080p')).toEqual({ width: 2520, height: 1080 });
+    expect(getExportDimensions('16:9', '1440p')).toEqual({ width: 2560, height: 1440 });
+    expect(formatSmpteTimecode(61.5, 30)).toBe('00:01:01:15');
+    expect(formatHhMmSs(3665)).toBe('01:01:05');
+
+    const mockProject = {
+      id: 'p1', name: 'Test Kino', updatedAt: 0, templateId: 'ig-cinematic-reel',
+      aspect: '16:9' as const, customWidth: 1920, customHeight: 1080, resolution: '1080p' as const,
+      fps: 30 as const, letterbox: false, particles: 'dust' as const, lightLeak: false, beatSyncEnabled: false, motionBlurLook: true,
+      mediaClips: [
+        {
+          id: 'c1', kind: 'image' as const, name: 'shot1.jpg', naturalWidth: 1920, naturalHeight: 1080, sourceDurationSec: 3, durationSec: 3,
+          trimStartSec: 0, speed: 1, reverse: false, volume: 1, muted: false, fitMode: 'blur-fit' as const, rotation: 0, flipH: false, flipV: false,
+          crop: { x: 0, y: 0, w: 1, h: 1 }, motion: 'zoom-in' as const, motionIntensity: 0.7, transitionIn: 'none' as const, transitionSec: 0, colorGrade: DEFAULT_COLOR_GRADE,
+        },
+      ],
+      textClips: [], overlayClips: [], audioTracks: [], globalGrade: DEFAULT_COLOR_GRADE,
+    };
+    const edl = generateCmx3600Edl(mockProject, 30);
+    expect(edl).toContain('TITLE: TEST KINO');
+    expect(edl).toContain('shot1.jpg');
+    const xml = generateFcpXml(mockProject, 1920, 1080, 30);
+    expect(xml).toContain('<xmeml version="4">');
+    expect(xml).toContain('<width>1920</width>');
+    const projJson = serializeProjectFile(mockProject, DEFAULT_INTRO_OUTRO);
+    expect(JSON.parse(projJson).format).toBe('imptoolkit-kino-project');
   });
 });
 

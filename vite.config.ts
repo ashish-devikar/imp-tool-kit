@@ -15,7 +15,7 @@ export default defineConfig({
         name: 'ImpToolKit — All-in-One Browser Studio',
         short_name: 'ImpToolKit',
         description:
-          '131+ privacy-first image, video, cinematic studio, GIF, PDF, document, and developer tools that run 100% locally in your browser with zero uploads.',
+          '132+ privacy-first image, Kino Studio cinematic video, GIF, PDF, document, and developer tools that run 100% locally in your browser with zero uploads.',
         theme_color: '#6366f1',
         background_color: '#09090b',
         display: 'standalone',

@@ -2,6 +2,33 @@ import type { ToolDefinition } from '@/types/tool';
 
 export const VIDEO_TOOLS: ToolDefinition[] = [
   {
+    slug: 'kino-studio',
+    name: 'Kino Studio – Cinematic Video Creator',
+    category: 'video',
+    shortDescription: '4-pane browser NLE studio with Media Pool, Smart Cuts, 5 Director Styles, 6 LUT color looks, Intro/Outro slates, Razor cutter, Color Tune, multi-track timeline & MP4/WebM/WAV/EDL/XML export.',
+    icon: 'Clapperboard',
+    popular: true,
+    badge: 'KINO',
+    keywords: ['kino studio', 'cinematic video creator', 'nle', 'video editor', 'director style', 'lut', 'intro outro', 'razor', 'edl', 'fcp xml', 'wav'],
+    acceptedFormats: 'Images (JPG, PNG, WebP) + Videos (MP4, WebM, MOV) + Audio (MP3, WAV, M4A, OGG)',
+    outputFormats: 'MP4 (H.264), WebM, WAV (16-bit PCM), PNG/JPG Poster, CMX 3600 EDL, FCP XML, .itkproj',
+    engine: 'Canvas 2D + Web Audio API + MediaRecorder + IndexedDB + Local FFmpeg.wasm',
+    howTo: [
+      'Import photos and videos into the Media Pool (or run Smart Cuts to auto-slice clips to your pacing/BPM).',
+      'Pick a Director Style, 1 of 6 Color Look LUTs, or one of 16 Cinematic Templates — or analyze a Reference Video first.',
+      'Enable Intro Opener & Outro End-Screen slates, upload a brand logo watermark, and add music on track A1 with beat markers.',
+      'Use Select (V), Razor Cutter (C), Split @ Head, Duplicate, Color Tune, and the 3-tab Inspector to refine every frame.',
+      'Click Export to render 720p/1080p/1440p/4K MP4 or WebM, instant WAV audio, poster PNG/JPG, CMX 3600 EDL, FCP XML, or save .itkproj.',
+    ],
+    limitations: '100% client-side with zero external APIs. Social video links (Instagram/YouTube/TikTok) block browser CORS access, so upload permitted reference clips directly. 1440p/4K real-time rendering speed depends on your device CPU/GPU.',
+    faqs: [
+      { q: 'Can I save and reopen editable projects?', a: 'Yes! Save writes the complete project and local media Blobs into browser IndexedDB, and Export also offers portable .itkproj JSON backups.' },
+      { q: 'Are EDL, FCP XML, and WAV exports real?', a: 'Yes — CMX 3600 EDL, Final Cut Pro XML, and 16-bit PCM WAV stereo audio are generated natively in your browser.' },
+    ],
+    related: ['cinematic-video-creator', 'reference-video-creator', 'video-editor', 'video-compressor'],
+    componentKey: 'kino-studio',
+  },
+  {
     slug: 'cinematic-video-creator',
     name: 'Cinematic Video Creator',
     category: 'video',

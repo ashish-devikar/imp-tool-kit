@@ -55,7 +55,7 @@ export function CommandSearch({ open, onClose }: CommandSearchProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 131+ tools (e.g. cinematic video, reference video, video editor, merge pdf)..."
+            placeholder="Search 132+ tools (e.g. kino studio, cinematic video, video editor, merge pdf)..."
             className="flex-1 bg-transparent outline-none text-sm"
             style={{ color: 'var(--text)' }}
           />

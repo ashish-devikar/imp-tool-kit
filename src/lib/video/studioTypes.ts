@@ -1,5 +1,5 @@
-export type StudioAspectId = '9:16' | '16:9' | '1:1' | '4:5' | 'custom';
-export type ExportResolution = '720p' | '1080p' | '4k';
+export type StudioAspectId = '9:16' | '16:9' | '1:1' | '4:5' | '21:9' | 'custom';
+export type ExportResolution = '720p' | '1080p' | '1440p' | '4k';
 export type ExportFormat = 'webm' | 'mp4';
 
 export type StudioTransition =
@@ -221,7 +221,8 @@ export function getExportDimensions(
   customW = 1080,
   customH = 1920
 ): { width: number; height: number } {
-  const shortSide = resolution === '4k' ? 2160 : resolution === '1080p' ? 1080 : 720;
+  const shortSide =
+    resolution === '4k' ? 2160 : resolution === '1440p' ? 1440 : resolution === '1080p' ? 1080 : 720;
   const ensureEven = (n: number) => Math.max(240, Math.round(n / 2) * 2);
   switch (aspect) {
     case '9:16':
@@ -230,6 +231,8 @@ export function getExportDimensions(
       return { width: ensureEven(shortSide), height: ensureEven(shortSide) };
     case '4:5':
       return { width: ensureEven(shortSide), height: ensureEven((shortSide * 5) / 4) };
+    case '21:9':
+      return { width: ensureEven((shortSide * 21) / 9), height: ensureEven(shortSide) };
     case 'custom': {
       const ratio = Math.max(0.3, Math.min(3.5, customW / Math.max(1, customH)));
       return ratio >= 1
